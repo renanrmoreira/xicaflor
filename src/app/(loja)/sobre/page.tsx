@@ -15,10 +15,6 @@ export default function Page() {
 				A Xica Flor é uma loja de moda feminina de Belém do Pará. Escolhemos
 				cada peça pensando em mulheres reais, que se vestem para si mesmas.
 			</p>
-			<p>
-				Na seção Beleza, indicamos produtos de marcas parceiras. A compra desses
-				produtos é feita na loja oficial de cada marca.
-			</p>
 		</PaginaTexto>
 	);
 }

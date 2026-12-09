@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import {
+	BELEZA_NA_LOJA,
 	type Cartao,
 	type Foto,
 	type ProdutoLoja,
@@ -51,7 +52,9 @@ export const categoriasDaLoja = cache(async (): Promise<RaizLoja[]> => {
 		.order("ordem")
 		.order("nome");
 	if (error) throw error;
-	const raizes = data.filter((c) => !c.parent_id);
+	const raizes = data.filter(
+		(c) => !c.parent_id && (BELEZA_NA_LOJA || !c.vitrine),
+	);
 	return raizes.map((r) => ({
 		...r,
 		filhas: data.filter((c) => c.parent_id === r.id),

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { BELEZA_NA_LOJA } from "../src/lib/loja";
 import { entrar } from "./entrar";
 import { ADMIN } from "./usuarios";
 
@@ -14,9 +15,7 @@ test("home mostra o nome monumento, destaques e novidades", async ({
 	await expect(
 		page.getByRole("link", { name: /Vestido Loja E2E/ }).first(),
 	).toBeVisible();
-	await expect(
-		page.getByRole("link", { name: "Ver vitrine de beleza" }),
-	).toBeVisible();
+	await expect(page.getByRole("link", { name: /Beleza/ })).toHaveCount(0);
 });
 
 test("categoria lista as peças e filtra por subcategoria", async ({ page }) => {
@@ -74,6 +73,7 @@ test("produto ordena tamanhos, bloqueia esgotado e adiciona à sacola", async ({
 test("produto de vitrine não tem preço e leva para a loja parceira", async ({
 	page,
 }) => {
+	test.skip(!BELEZA_NA_LOJA, "Beleza fora da loja");
 	await page.goto("/p/batom-loja-e2e");
 	await expect(
 		page.getByRole("heading", { level: 1, name: "Batom Loja E2E" }),
