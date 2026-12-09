@@ -7,7 +7,7 @@ export function Galeria({ fotos, nome }: { fotos: Foto[]; nome: string }) {
 	const trilho = useRef<HTMLUListElement>(null);
 	const ampliada = useRef<HTMLDialogElement>(null);
 	const [atual, setAtual] = useState(0);
-	const [lupa, setLupa] = useState<string | null>(null);
+	const [lupa, setLupa] = useState<{ src: string; alt: string } | null>(null);
 
 	useEffect(() => {
 		const raiz = trilho.current;
@@ -85,7 +85,7 @@ export function Galeria({ fotos, nome }: { fotos: Foto[]; nome: string }) {
 								type="button"
 								aria-label={`Ampliar ${altDe(f, i)}`}
 								onClick={() => {
-									setLupa(f.grande);
+									setLupa({ src: f.grande, alt: altDe(f, i) });
 									ampliada.current?.showModal();
 								}}
 								onPointerMove={(e) => {
@@ -132,8 +132,8 @@ export function Galeria({ fotos, nome }: { fotos: Foto[]; nome: string }) {
 					{lupa && (
 						// biome-ignore lint/performance/noImgElement: foto grande original, ampliada com pinça
 						<img
-							src={lupa}
-							alt=""
+							src={lupa.src}
+							alt={lupa.alt}
 							className="mx-auto h-full w-auto max-w-none object-contain"
 						/>
 					)}

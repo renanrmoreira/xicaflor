@@ -8,7 +8,7 @@ import "./globals.css";
 
 const display = Cormorant_Garamond({
 	subsets: ["latin"],
-	weight: ["500", "600"],
+	weight: "500",
 	variable: "--fonte-display",
 });
 const texto = Public_Sans({

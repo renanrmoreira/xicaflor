@@ -99,12 +99,6 @@ body {
 		}
 	}
 
-	.letra {
-		display: inline-block;
-		animation: surgir 600ms var(--ease-saida) both;
-		animation-delay: calc(60ms + var(--i) * 35ms);
-	}
-
 	.esqueleto {
 		background: linear-gradient(
 				100deg,
@@ -240,13 +234,6 @@ body {
 				scale var(--dur-curta) var(--ease-saida),
 				opacity var(--dur-curta) var(--ease-troca) 120ms;
 		}
-	}
-}
-
-@keyframes surgir {
-	from {
-		translate: 0 0.6em;
-		filter: blur(6px);
 	}
 }
 

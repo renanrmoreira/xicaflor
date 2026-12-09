@@ -129,14 +129,16 @@ export default async function Page({ params }: PageProps<"/p/[slug]">) {
 							"Pagamento pelo Mercado Pago: Pix ou cartão em até 4x.",
 						],
 					]
-						.filter(([, texto]) => texto)
+						.filter(
+							([titulo, texto], i) => texto && (!produto.vitrine || i === 0),
+						)
 						.map(([titulo, texto], i) => (
 							<details
 								key={titulo}
 								open={i === 0}
 								className="group border-b border-linha"
 							>
-								<summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-small font-semibold">
+								<summary className="flex min-h-12 cursor-pointer list-none [&::-webkit-details-marker]:hidden items-center justify-between text-small font-semibold">
 									{titulo}
 									<span
 										aria-hidden

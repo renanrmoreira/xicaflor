@@ -36,17 +36,23 @@ export default async function Home() {
 						</Link>
 					</div>
 					{capa && (
-						// biome-ignore lint/performance/noImgElement: foto já comprimida em dois tamanhos no envio
-						<img
-							src={capa.grande}
-							srcSet={`${capa.miniatura} 600w, ${capa.grande} 1600w`}
-							sizes="(min-width: 768px) 40vw, 100vw"
-							alt={capa.alt || ""}
-							width={1280}
-							height={1600}
-							fetchPriority="high"
-							className="hidden aspect-4/5 max-h-[34rem] w-full justify-self-end object-cover md:block md:w-auto"
-						/>
+						// O <picture> evita que o celular baixe a foto, que só aparece no desktop.
+						<picture className="hidden justify-self-end md:block">
+							<source
+								media="(min-width: 768px)"
+								srcSet={`${capa.miniatura} 600w, ${capa.grande} 1600w`}
+								sizes="40vw"
+							/>
+							{/* biome-ignore lint/performance/noImgElement: foto já comprimida em dois tamanhos no envio */}
+							<img
+								src="data:image/gif;base64,R0lGODlhAQABAAAAACw="
+								alt={capa.alt || ""}
+								width={1280}
+								height={1600}
+								fetchPriority="high"
+								className="aspect-4/5 max-h-[34rem] w-auto object-cover"
+							/>
+						</picture>
 					)}
 				</div>
 			</section>
