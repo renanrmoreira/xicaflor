@@ -96,6 +96,7 @@ export function emailsDoPedido(pedido: PedidoEmail, site: string) {
 				[
 					`Cliente: ${escapar(pedido.nome_cliente || "sem nome")}${whatsapp ? ` · <a href="${linkWhatsapp(`Olá! Aqui é da Xica Flor, sobre o seu pedido nº ${pedido.numero}.`, encodeURIComponent(whatsapp))}">WhatsApp ${escapar(pedido.telefone_cliente ?? "")}</a>` : ""}`,
 					`Entrega: ${endereco}`,
+					"Para abrir o pedido, entre antes na loja com a conta de admin.",
 				],
 				pedido,
 				`${site}/admin/pedidos/${pedido.id}`,

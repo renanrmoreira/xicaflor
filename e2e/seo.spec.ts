@@ -5,7 +5,7 @@ test("robots, sitemap e dados estruturados do produto", async ({
 	request,
 }) => {
 	const robots = await (await request.get("/robots.txt")).text();
-	expect(robots).toContain("Disallow: /admin");
+	expect(robots).toContain("Disallow: /conta");
 	expect(robots).toContain("sitemap.xml");
 
 	const sitemap = await (await request.get("/sitemap.xml")).text();
