@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useId, useState, useTransition } from "react";
 import { Botao } from "@/components/ui/botao";
 import { Campo } from "@/components/ui/campo";
 import { descreverFrete, type Frete } from "@/lib/frete";
@@ -20,6 +20,7 @@ export function Entrega({ frete, aoMudar, calcular }: Props) {
 	const [cep, setCep] = useState("");
 	const [erro, setErro] = useState("");
 	const [pendente, iniciar] = useTransition();
+	const grupo = useId();
 
 	useEffect(() => {
 		try {
@@ -60,7 +61,7 @@ export function Entrega({ frete, aoMudar, calcular }: Props) {
 				>
 					<input
 						type="radio"
-						name="modalidade"
+						name={grupo}
 						checked={retirada === o.valor}
 						onChange={() => escolher(o.valor)}
 						className="size-5 accent-vermelho"

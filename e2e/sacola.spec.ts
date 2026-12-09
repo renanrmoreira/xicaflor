@@ -43,7 +43,7 @@ test("ao abrir, a sacola confere estoque e avisa sobre mudanças", async ({
 	const ids = await page.evaluate(async () => {
 		const radios = [
 			...document.querySelectorAll<HTMLInputElement>(
-				'input[type="radio"]:not([name="modalidade"])',
+				'input[type="radio"][name="Tamanho"]',
 			),
 		];
 		return radios.map((r) => r.value);
