@@ -33,7 +33,7 @@ export default async function Page() {
 						</Link>
 					)}
 				</div>
-				<form action={sair.bind(null, "/entrar")}>
+				<form action={sair}>
 					<Botao type="submit" variante="fantasma" className="-mr-6">
 						Sair
 					</Botao>

@@ -25,7 +25,7 @@ const captcha = (dados: FormData) =>
 
 const ERRO_CAPTCHA = "Confirme a verificação de segurança e tente de novo.";
 
-const destinos = ["/admin", "/conta", "/checkout"] as const;
+const destinos = ["/conta", "/checkout"] as const;
 
 export async function entrar(
 	destino: (typeof destinos)[number],
@@ -50,6 +50,8 @@ export async function entrar(
 					: "E-mail ou senha incorretos.",
 			valores: { email },
 		};
+	if (destino === "/conta" && (await supabase.rpc("is_admin")).data)
+		redirect("/admin");
 	redirect(destinos.includes(destino) ? destino : "/conta");
 }
 
@@ -80,10 +82,10 @@ export async function criarConta(
 	redirect("/conta");
 }
 
-export async function sair(destino: "/admin/entrar" | "/entrar") {
+export async function sair() {
 	const supabase = await supabaseServidor();
 	await supabase.auth.signOut();
-	redirect(destino === "/admin/entrar" ? destino : "/entrar");
+	redirect("/entrar");
 }
 
 export async function recuperarSenha(
