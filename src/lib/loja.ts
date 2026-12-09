@@ -9,6 +9,8 @@ export const LINK_INSTAGRAM = `https://instagram.com/${INSTAGRAM}`;
 export const SITE = "https://xicaflor.com.br";
 export const siteAtual = () => process.env.SITE_URL ?? SITE;
 export const AMARELO = "#F8E154";
+// Beleza fora da loja: as marcas parceiras não permitem exibir nem vender os produtos aqui.
+export const BELEZA_NA_LOJA = false;
 export const SLOGAN = "Seja você o seu próprio padrão de beleza!";
 
 export const whatsappDoCliente = (telefone: string | null) =>

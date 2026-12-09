@@ -19,7 +19,12 @@ test("busca sem resultado sugere categorias e não quebra com curinga", async ({
 }) => {
 	await page.goto("/busca?q=%25zzz_");
 	await expect(page.getByText("Nada encontrado para “%zzz_”.")).toBeVisible();
-	await expect(page.getByRole("link", { name: "Maquiagem" })).toBeVisible();
-	await page.getByRole("link", { name: "Maquiagem" }).click();
-	await expect(page).toHaveURL(/\/c\/maquiagem$/);
+	await expect(
+		page.locator("#conteudo").getByRole("link", { name: "Vestidos E2E" }),
+	).toBeVisible();
+	await page
+		.locator("#conteudo")
+		.getByRole("link", { name: "Vestidos E2E" })
+		.click();
+	await expect(page).toHaveURL(/\/c\/vestidos-e2e$/);
 });

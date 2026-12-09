@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 	metadataBase: new URL(SITE),
 	title: "Xica Flor — Moda Feminina",
 	description:
-		"Seja você o seu próprio padrão de beleza! Moda feminina e beleza em Belém/PA.",
+		"Seja você o seu próprio padrão de beleza! Moda feminina em Belém/PA.",
 	openGraph: OG_BASE,
 	appleWebApp: { title: "Xica Flor", statusBarStyle: "default" },
 };
