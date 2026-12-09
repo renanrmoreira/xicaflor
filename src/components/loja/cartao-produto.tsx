@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatarReais } from "@/lib/dinheiro";
+import { formatarReais, textoParcelas } from "@/lib/dinheiro";
 import type { Cartao } from "@/lib/loja";
 
 function CartaoProduto({
@@ -58,6 +58,9 @@ function CartaoProduto({
 								</span>
 							)}
 							{formatarReais(produto.preco)}
+							<span className="block text-small font-normal text-suave">
+								{textoParcelas(produto.preco)}
+							</span>
 						</span>
 					)
 				)}

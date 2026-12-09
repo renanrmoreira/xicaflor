@@ -42,7 +42,9 @@ test("ao abrir, a sacola confere estoque e avisa sobre mudanças", async ({
 	await page.goto("/p/vestido-loja-e2e");
 	const ids = await page.evaluate(async () => {
 		const radios = [
-			...document.querySelectorAll<HTMLInputElement>('input[type="radio"]'),
+			...document.querySelectorAll<HTMLInputElement>(
+				'input[type="radio"][name="Tamanho"]',
+			),
 		];
 		return radios.map((r) => r.value);
 	});
