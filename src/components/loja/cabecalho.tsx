@@ -6,28 +6,37 @@ import type { RaizLoja } from "@/lib/loja";
 
 export function Cabecalho({ raizes }: { raizes: RaizLoja[] }) {
 	const moda = raizes.find((r) => !r.vitrine);
+	const links = [
+		...(moda?.filhas ?? []).map((f) => ({
+			nome: f.nome,
+			href: `/c/${f.slug}`,
+		})),
+		...(moda ? [{ nome: "Ver tudo", href: `/c/${moda.slug}` }] : []),
+	];
 	return (
-		<header className="sticky top-0 z-40 border-b border-linha bg-papel/95 backdrop-blur-sm">
-			<div className="flex items-center justify-between px-(--margem) py-3">
+		<header className="sticky top-0 z-40 border-b border-linha bg-creme/95 backdrop-blur-sm">
+			<p className="bg-amarelo px-(--margem) py-1.5 text-center text-small text-bordo">
+				Entrega em Belém · até 4x no cartão · troca fácil
+			</p>
+			<div className="largura flex items-center justify-between gap-6 py-3">
 				<Link
 					href="/"
 					aria-label="Xica Flor, página inicial"
-					className="text-vermelho"
+					className="shrink-0 text-vermelho"
 				>
 					<Wordmark className="w-24 md:w-28" />
 				</Link>
 				<nav
 					aria-label="Categorias"
-					className="hidden gap-6 font-semibold md:flex"
+					className="hidden flex-wrap justify-center gap-x-7 gap-y-1 text-small font-semibold md:flex"
 				>
-					{raizes.map((r) => (
+					{links.map((l) => (
 						<LinkNav
-							key={r.id}
-							href={`/c/${r.slug}`}
-							tambem={r.filhas.map((f) => `/c/${f.slug}`)}
-							className="underline-offset-8 hover:underline aria-[current=page]:underline"
+							key={l.href}
+							href={l.href}
+							className="py-2 underline-offset-8 hover:underline aria-[current=page]:text-vermelho"
 						>
-							{r.nome}
+							{l.nome}
 						</LinkNav>
 					))}
 				</nav>
@@ -87,20 +96,19 @@ export function Cabecalho({ raizes }: { raizes: RaizLoja[] }) {
 					<BotaoSacola />
 				</div>
 			</div>
-			{moda && moda.filhas.length > 0 && (
+			{links.length > 0 && (
 				<nav
-					aria-label="Subcategorias de moda"
+					aria-label="Categorias no celular"
 					className="flex gap-5 overflow-x-auto px-(--margem) pb-3 text-small whitespace-nowrap [scrollbar-width:none] md:hidden"
 				>
-					{raizes.map((r) => (
-						<Link key={r.id} href={`/c/${r.slug}`} className="font-semibold">
-							{r.nome}
-						</Link>
-					))}
-					{moda.filhas.map((f) => (
-						<Link key={f.id} href={`/c/${f.slug}`} className="text-suave">
-							{f.nome}
-						</Link>
+					{links.map((l) => (
+						<LinkNav
+							key={l.href}
+							href={l.href}
+							className="aria-[current=page]:font-semibold aria-[current=page]:text-vermelho"
+						>
+							{l.nome}
+						</LinkNav>
 					))}
 				</nav>
 			)}

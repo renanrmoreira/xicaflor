@@ -3,12 +3,10 @@ import { BELEZA_NA_LOJA } from "../src/lib/loja";
 import { entrar } from "./entrar";
 import { ADMIN } from "./usuarios";
 
-test("home mostra o nome monumento, destaques e novidades", async ({
-	page,
-}) => {
+test("home mostra o título, destaques e novidades", async ({ page }) => {
 	await page.goto("/");
 	await expect(
-		page.getByRole("heading", { level: 1, name: "Xica Flor" }),
+		page.getByRole("heading", { level: 1, name: "Moda feminina em Belém" }),
 	).toBeVisible();
 	await expect(page.getByRole("heading", { name: "Destaques" })).toBeVisible();
 	await expect(page.getByRole("heading", { name: "Novidades" })).toBeVisible();

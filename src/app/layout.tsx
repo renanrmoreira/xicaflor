@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Big_Shoulders, Public_Sans } from "next/font/google";
+import { Cormorant_Garamond, Public_Sans } from "next/font/google";
 import { Avisos } from "@/components/ui/avisos";
 import { ProgressoNavegacao } from "@/components/ui/progresso-navegacao";
 import { AMARELO, SITE } from "@/lib/loja";
 import { OG_BASE } from "@/lib/seo";
 import "./globals.css";
 
-const display = Big_Shoulders({
+const display = Cormorant_Garamond({
 	subsets: ["latin"],
-	weight: "800",
+	weight: "500",
 	variable: "--fonte-display",
 });
 const texto = Public_Sans({

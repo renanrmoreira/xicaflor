@@ -7,16 +7,17 @@
 	--color-tinta: #2a0c11;
 	--color-suave: #6b5559;
 	--color-papel: #ffffff;
+	--color-creme: #fbf6f1;
 	--color-linha: #eae2e3;
 
-	--font-display: var(--fonte-display), "Arial Narrow", sans-serif;
+	--font-display: var(--fonte-display), Georgia, serif;
 	--font-sans: var(--fonte-texto), system-ui, sans-serif;
 
-	--text-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
-	--text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-	--text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
-	--text-head: clamp(2.5rem, 1.2rem + 5vw, 5.5rem);
-	--text-display: clamp(5.5rem, 22vw, 18rem);
+	--text-small: 0.8125rem;
+	--text-body: 1rem;
+	--text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+	--text-head: clamp(1.875rem, 1.55rem + 1.3vw, 2.75rem);
+	--text-display: clamp(2.5rem, 1.9rem + 2.6vw, 4.25rem);
 
 	--ease-saida: cubic-bezier(0.22, 1, 0.36, 1);
 	--ease-troca: cubic-bezier(0.65, 0, 0.35, 1);
@@ -30,6 +31,7 @@
 	--margem: 20px;
 	--vao: 12px;
 	--raio: 0;
+	--largura: 80rem;
 }
 
 @media (min-width: 768px) {
@@ -44,7 +46,7 @@ html {
 }
 
 body {
-	background: var(--color-papel);
+	background: var(--color-creme);
 	touch-action: manipulation;
 	color: var(--color-tinta);
 	font-family: var(--font-sans);
@@ -67,10 +69,16 @@ body {
 @layer components {
 	.display {
 		font-family: var(--font-display);
-		font-weight: 800;
-		text-transform: uppercase;
-		line-height: 0.88;
-		letter-spacing: -0.005em;
+		font-weight: 500;
+		line-height: 1.08;
+		letter-spacing: -0.01em;
+	}
+
+	.largura {
+		width: 100%;
+		max-width: var(--largura);
+		margin-inline: auto;
+		padding-inline: var(--margem);
 	}
 
 	.marca {
@@ -89,12 +97,6 @@ body {
 			translate: 0 8px;
 			filter: blur(4px);
 		}
-	}
-
-	.letra {
-		display: inline-block;
-		animation: surgir 600ms var(--ease-saida) both;
-		animation-delay: calc(60ms + var(--i) * 35ms);
 	}
 
 	.esqueleto {
@@ -232,13 +234,6 @@ body {
 				scale var(--dur-curta) var(--ease-saida),
 				opacity var(--dur-curta) var(--ease-troca) 120ms;
 		}
-	}
-}
-
-@keyframes surgir {
-	from {
-		translate: 0 0.6em;
-		filter: blur(6px);
 	}
 }
 

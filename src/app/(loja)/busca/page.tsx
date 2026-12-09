@@ -19,7 +19,7 @@ export default async function Page({ searchParams }: PageProps<"/busca">) {
 	const sugestoes = raizes.flatMap((r) => (r.filhas.length ? r.filhas : [r]));
 
 	return (
-		<section className="flex flex-col gap-8 px-(--margem) pt-8">
+		<section className="flex flex-col gap-8 largura pt-8">
 			<CampoBusca inicial={termo ?? ""} />
 			{termo && produtos.length > 0 && (
 				<>

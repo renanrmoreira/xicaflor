@@ -17,7 +17,7 @@ function CartaoProduto({
 					<img
 						src={produto.capa.miniatura}
 						srcSet={`${produto.capa.miniatura} 600w, ${produto.capa.grande} 1600w`}
-						sizes="(min-width: 768px) 25vw, 50vw"
+						sizes="(min-width: 768px) 300px, 50vw"
 						alt={produto.capa.alt || produto.nome}
 						width={600}
 						height={750}
@@ -80,7 +80,7 @@ export function GradeProdutos({
 }) {
 	if (!produtos.length) return <p className="py-10 text-suave">{vazio}</p>;
 	return (
-		<ul className="grid grid-cols-2 gap-x-(--vao) gap-y-8 md:grid-cols-4">
+		<ul className="grid grid-cols-2 gap-x-(--vao) gap-y-8 md:grid-cols-3 lg:grid-cols-4">
 			{produtos.map((p, i) => (
 				<li
 					key={p.id}

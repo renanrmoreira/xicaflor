@@ -31,17 +31,25 @@ export default async function Page({ params }: PageProps<"/c/[slug]">) {
 	const produtos = await produtosDaLoja({ categorias: ids });
 
 	return (
-		<section className="px-(--margem) pt-10">
+		<section className="largura pt-8">
 			<div className="flex flex-col gap-4">
-				{atual.id !== raiz.id && (
-					<Link
-						href={`/c/${raiz.slug}`}
-						className="text-small text-suave underline-offset-4 hover:underline"
-					>
-						{raiz.nome}
+				<nav aria-label="Caminho" className="text-small text-suave">
+					<Link href="/" className="underline-offset-4 hover:underline">
+						Início
 					</Link>
-				)}
-				<h1 className="display text-[clamp(3.5rem,14vw,9rem)]">{atual.nome}</h1>
+					{atual.id !== raiz.id && (
+						<>
+							{" / "}
+							<Link
+								href={`/c/${raiz.slug}`}
+								className="underline-offset-4 hover:underline"
+							>
+								{raiz.nome}
+							</Link>
+						</>
+					)}
+				</nav>
+				<h1 className="display text-head">{atual.nome}</h1>
 				{raiz.vitrine && (
 					<p className="max-w-[52ch] text-suave">
 						Vitrine da loja parceira: escolha o produto e finalize a compra no

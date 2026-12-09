@@ -56,7 +56,7 @@ export default async function Page({
 	);
 
 	return (
-		<section className="flex max-w-2xl flex-col gap-8 px-(--margem) pt-10">
+		<section className="flex flex-col gap-8 largura [&>*]:max-w-2xl pt-10">
 			<div className="flex flex-col gap-2">
 				<p className="text-small text-suave">Pedido nº {pedido.numero}</p>
 				<h1 className="display text-head">{rotuloStatus(pedido.status)}</h1>
