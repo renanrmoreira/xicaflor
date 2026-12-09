@@ -39,6 +39,16 @@ Nomeie os arquivos assim: `<nome-do-produto>-<cor>-1-frente.jpg`, `-2-costas.jpg
 
 Antes de cada imagem, descreva em uma linha o que você está vendo na foto original (cor, tecido, detalhes) e confirme que vai manter igual. Se algum detalhe não estiver claro na foto, pergunte em vez de inventar.
 
+## Foto extra: destaque da página inicial
+
+Depois das peças, gere **uma** imagem para o topo do site:
+- **Fundo amarelo liso e chapado, exatamente #F8E154**, sem gradiente, sem sombra no fundo e sem cenário. A foto precisa se fundir ao amarelo do site.
+- A mesma modelo, de corpo inteiro ou 3/4, vestindo uma das peças reais (de preferência a blusa franzida marrom ou mostarda), com pose natural e um leve sorriso.
+- Ela fica no **terço direito** da imagem. O lado esquerdo fica livre, porque ali entra o texto do site.
+- Formato horizontal **16:9, 2400×1350 px**.
+- Nada de vermelho forte na roupa: o vermelho do site é reservado ao botão.
+- Arquivo: `hero-amarelo.jpg`. Essa imagem não vai pelo admin: mande para o Claude no chat da loja colocar no site.
+
 ---
 
 ## Depois de gerar

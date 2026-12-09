@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { GradeProdutos } from "@/components/loja/cartao-produto";
 import { classeBotao } from "@/components/ui/botao";
+import { Logo } from "@/components/ui/marca";
 import { SLOGAN } from "@/lib/loja";
 import { categoriasDaLoja, produtosDaLoja } from "@/server/loja";
 
@@ -20,12 +21,11 @@ export default async function Home() {
 		produtosDaLoja({ limite: 8 }),
 	]);
 	const moda = raizes.find((r) => !r.vitrine);
-	const capa = (destaques[0] ?? novidades[0])?.capa;
 
 	return (
 		<>
 			<section className="bg-amarelo">
-				<div className="largura grid items-center gap-8 py-10 md:grid-cols-2 md:py-0">
+				<div className="largura grid items-center gap-8 py-10 md:grid-cols-2 md:py-12">
 					<div className="flex flex-col items-start gap-6 md:py-16">
 						<h1 className="display text-display text-bordo">
 							Moda feminina em Belém
@@ -35,25 +35,7 @@ export default async function Home() {
 							Ver novidades
 						</Link>
 					</div>
-					{capa && (
-						// O <picture> evita que o celular baixe a foto, que só aparece no desktop.
-						<picture className="hidden justify-self-end md:block">
-							<source
-								media="(min-width: 768px)"
-								srcSet={`${capa.miniatura} 600w, ${capa.grande} 1600w`}
-								sizes="40vw"
-							/>
-							{/* biome-ignore lint/performance/noImgElement: foto já comprimida em dois tamanhos no envio */}
-							<img
-								src="data:image/gif;base64,R0lGODlhAQABAAAAACw="
-								alt={capa.alt || ""}
-								width={1280}
-								height={1600}
-								fetchPriority="high"
-								className="aspect-4/5 max-h-[34rem] w-auto object-cover"
-							/>
-						</picture>
-					)}
+					<Logo className="hidden w-full max-w-[22rem] justify-self-center text-vermelho md:block" />
 				</div>
 			</section>
 
