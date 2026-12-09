@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Compra } from "@/components/loja/compra";
+import { FreteProduto } from "@/components/loja/frete-produto";
 import { Galeria } from "@/components/loja/galeria";
 import { classeBotao } from "@/components/ui/botao";
 import { linkWhatsapp } from "@/lib/loja";
 import { jsonLdProduto, OG_BASE, scriptJsonLd } from "@/lib/seo";
+import { freteParaCep } from "@/server/acoes-loja";
 import { produtoPorSlug } from "@/server/loja";
 
 export const revalidate = 3600;
@@ -97,7 +99,12 @@ export default async function Page({ params }: PageProps<"/p/[slug]">) {
 						</p>
 					</div>
 				) : produto.variantes.length ? (
-					<Compra variantes={produto.variantes} />
+					<>
+						<Compra variantes={produto.variantes} />
+						<div className="border-t border-linha pt-6">
+							<FreteProduto calcular={freteParaCep} />
+						</div>
+					</>
 				) : (
 					<p className="text-suave">Indisponível no momento.</p>
 				)}

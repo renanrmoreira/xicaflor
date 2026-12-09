@@ -9,6 +9,12 @@ export function formatarReais(centavos: number): string {
 	return formatador.format(centavos / 100);
 }
 
+export const PARCELAS = 4;
+
+export function textoParcelas(centavos: number): string {
+	return `em até ${PARCELAS}x de ${formatarReais(Math.ceil(centavos / PARCELAS))} no cartão`;
+}
+
 export function centavosDeTexto(texto: string): number | null {
 	const limpo = texto.replace(/[R$\s]/g, "");
 	if (!/^\d{1,3}(\.?\d{3})*(,\d{1,2})?$|^\d+([.,]\d{1,2})?$/.test(limpo))

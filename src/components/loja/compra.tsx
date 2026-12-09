@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useSacola } from "@/components/loja/sacola";
 import { Botao } from "@/components/ui/botao";
-import { formatarReais } from "@/lib/dinheiro";
+import { formatarReais, textoParcelas } from "@/lib/dinheiro";
 import type { VarianteLoja } from "@/lib/loja";
 
 type Props = { variantes: VarianteLoja[] };
@@ -95,6 +95,9 @@ export function Compra({ variantes }: Props) {
 					</span>
 				)}
 				{formatarReais(preco)}
+				<span className="block text-small font-normal text-suave">
+					{textoParcelas(preco)}
+				</span>
 			</p>
 			{cores.length > 1 && (
 				<Opcoes

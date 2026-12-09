@@ -1,3 +1,4 @@
+import { PARCELAS } from "./dinheiro";
 import { detalheVariante } from "./sacola";
 
 type ItemPedido = {
@@ -50,7 +51,7 @@ export function montarPreferencia(pedido: PedidoParaPagar, site: string) {
 			failure: volta("recusado"),
 		},
 		auto_return: "approved",
-		payment_methods: { installments: 4 },
+		payment_methods: { installments: PARCELAS },
 		expires: true,
 		date_of_expiration: pedido.reserva_expira_em,
 		metadata: { numero: pedido.numero },

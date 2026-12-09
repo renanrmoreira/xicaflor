@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { centavosDeTexto, formatarReais, textoDeCentavos } from "./dinheiro";
+import {
+	centavosDeTexto,
+	formatarReais,
+	textoDeCentavos,
+	textoParcelas,
+} from "./dinheiro";
 
 describe("formatarReais", () => {
 	it("formata centavos em reais", () => {
@@ -26,6 +31,11 @@ describe("centavosDeTexto", () => {
 		expect(centavosDeTexto("abc")).toBeNull();
 		expect(centavosDeTexto("12,345")).toBeNull();
 		expect(centavosDeTexto("-10")).toBeNull();
+	});
+
+	it("divide em parcelas arredondando para cima", () => {
+		expect(textoParcelas(18990)).toBe("em até 4x de R$ 47,48 no cartão");
+		expect(textoParcelas(2000)).toBe("em até 4x de R$ 5,00 no cartão");
 	});
 
 	it("faz ida e volta com textoDeCentavos", () => {
