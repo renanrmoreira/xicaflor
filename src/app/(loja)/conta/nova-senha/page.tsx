@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default async function Page() {
 	await exigirRecuperacao();
 	return (
-		<section className="flex flex-col gap-6 px-(--margem) pt-10">
+		<section className="flex flex-col gap-6 largura pt-10">
 			<h1 className="display text-head">Nova senha</h1>
 			<FormNovaSenha acao={trocarSenha} />
 		</section>

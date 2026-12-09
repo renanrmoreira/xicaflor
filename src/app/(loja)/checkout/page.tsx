@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default async function Page() {
 	const { perfil } = await exigirCliente("/checkout");
 	return (
-		<section className="flex flex-col gap-8 px-(--margem) pt-10">
+		<section className="flex flex-col gap-8 largura pt-10">
 			<h1 className="display text-head">Finalizar pedido</h1>
 			<Checkout
 				endereco={perfil}

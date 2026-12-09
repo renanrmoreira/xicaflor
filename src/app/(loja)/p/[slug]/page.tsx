@@ -45,7 +45,7 @@ export default async function Page({ params }: PageProps<"/p/[slug]">) {
 	if (!produto) notFound();
 
 	return (
-		<article className="grid gap-8 md:grid-cols-[3fr_2fr] md:gap-12 md:px-(--margem) md:pt-8">
+		<article className="grid gap-8 largura px-0 md:px-(--margem) md:grid-cols-[minmax(0,34rem)_minmax(0,26rem)] md:justify-center md:gap-14 md:pt-8">
 			{!produto.vitrine && produto.variantes.length > 0 && (
 				<script
 					type="application/ld+json"
@@ -58,18 +58,22 @@ export default async function Page({ params }: PageProps<"/p/[slug]">) {
 			<Galeria fotos={produto.fotos} nome={produto.nome} />
 			<div className="flex flex-col gap-6 px-(--margem) md:sticky md:top-24 md:self-start md:px-0">
 				<div className="flex flex-col gap-2">
-					<Link
-						href={`/c/${produto.categoria.slug}`}
-						className="text-small text-suave underline-offset-4 hover:underline"
-					>
-						{produto.categoria.nome}
-					</Link>
+					<nav aria-label="Caminho" className="text-small text-suave">
+						<Link href="/" className="underline-offset-4 hover:underline">
+							Início
+						</Link>
+						{" / "}
+						<Link
+							href={`/c/${produto.categoria.slug}`}
+							className="underline-offset-4 hover:underline"
+						>
+							{produto.categoria.nome}
+						</Link>
+					</nav>
 					{produto.marca && (
 						<p className="text-small font-semibold">{produto.marca}</p>
 					)}
-					<h1 className="display text-[clamp(2.5rem,8vw,4.5rem)]">
-						{produto.nome}
-					</h1>
+					<h1 className="display text-head">{produto.nome}</h1>
 				</div>
 
 				{produto.vitrine ? (
@@ -109,14 +113,44 @@ export default async function Page({ params }: PageProps<"/p/[slug]">) {
 					<p className="text-suave">Indisponível no momento.</p>
 				)}
 
-				{produto.descricao && (
-					<div className="border-t border-linha pt-6">
-						<h2 className="mb-2 text-small font-semibold">Detalhes</h2>
-						<p className="whitespace-pre-line text-suave">
-							{produto.descricao}
-						</p>
-					</div>
-				)}
+				<div className="border-t border-linha">
+					{[
+						["Detalhes", produto.descricao],
+						[
+							"Entrega",
+							"Grátis em Belém. Na região metropolitana, o valor do Moto Uber. Calcule acima com o seu CEP.",
+						],
+						[
+							"Trocas",
+							"Mudou de ideia? Você tem até 7 dias corridos depois do recebimento. Detalhes na página Trocas e devoluções.",
+						],
+						[
+							"Compra segura",
+							"Pagamento pelo Mercado Pago: Pix ou cartão em até 4x.",
+						],
+					]
+						.filter(([, texto]) => texto)
+						.map(([titulo, texto], i) => (
+							<details
+								key={titulo}
+								open={i === 0}
+								className="group border-b border-linha"
+							>
+								<summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-small font-semibold">
+									{titulo}
+									<span
+										aria-hidden
+										className="transition-transform duration-(--dur-toque) group-open:rotate-45"
+									>
+										+
+									</span>
+								</summary>
+								<p className="pb-4 whitespace-pre-line text-small text-suave">
+									{texto}
+								</p>
+							</details>
+						))}
+				</div>
 			</div>
 		</article>
 	);

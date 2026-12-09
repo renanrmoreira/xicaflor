@@ -22,7 +22,7 @@ export default async function Page() {
 		supabase.rpc("is_admin"),
 	]);
 	return (
-		<section className="flex flex-col gap-8 px-(--margem) pt-10">
+		<section className="flex flex-col gap-8 largura pt-10">
 			<div className="flex flex-wrap items-end justify-between gap-4">
 				<div className="flex flex-col gap-2">
 					<h1 className="display text-head">Minha conta</h1>

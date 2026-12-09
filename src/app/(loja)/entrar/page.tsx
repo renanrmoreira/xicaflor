@@ -21,7 +21,7 @@ export default async function Page({ searchParams }: PageProps<"/entrar">) {
 	} = await (await supabaseServidor()).auth.getUser();
 	if (user) redirect(destino);
 	return (
-		<div className="grid gap-12 px-(--margem) pt-10 md:grid-cols-2 md:gap-16">
+		<div className="grid gap-12 largura pt-10 md:grid-cols-2 md:gap-16">
 			<div className="flex flex-col gap-10">
 				<section className="flex flex-col gap-6">
 					<h1 className="display text-head">Entrar</h1>

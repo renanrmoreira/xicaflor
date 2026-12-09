@@ -8,7 +8,7 @@ test("home mostra o nome monumento, destaques e novidades", async ({
 }) => {
 	await page.goto("/");
 	await expect(
-		page.getByRole("heading", { level: 1, name: "Xica Flor" }),
+		page.getByRole("heading", { level: 1, name: "Moda feminina em Belém" }),
 	).toBeVisible();
 	await expect(page.getByRole("heading", { name: "Destaques" })).toBeVisible();
 	await expect(page.getByRole("heading", { name: "Novidades" })).toBeVisible();
